@@ -1,1 +1,892 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thử Thách Véc Tơ - Toán 10</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #635bdb;
+    --primary-light: #eeedff;
+    --dark: #252642;
+    --muted: #777990;
+    --green: #159b70;
+    --red: #e45667;
+    --bg: #f5f6fc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 35px 16px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    background: var(--primary);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin: 0 auto 15px;
+    box-shadow: 0 8px 20px #635bdb40;
+}
+
+.header h1 {
+    font-size: clamp(25px, 5vw, 34px);
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MAIN CARD */
+
+.card {
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 8px 35px #2526420c;
+    border: 1px solid #ececf5;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tag {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.score {
+    background: #fff6e7;
+    color: #c18323;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PROGRESS */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #ededf5;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #635bdb, #9b85f4);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+/* QUESTION */
+
+.question-number {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 21px;
+    line-height: 1.6;
+    font-weight: 700;
+    margin-bottom: 23px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #ededf4;
+    background: white;
+    border-radius: 13px;
+    text-align: left;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #faf9ff;
+    transform: translateY(-2px);
+}
+
+.answer .letter {
+    min-width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    background: #f0eff8;
+    display: grid;
+    place-items: center;
+    color: #77738f;
+    font-weight: 800;
+}
+
+.answer.correct {
+    border-color: var(--green);
+    background: #edfaf5;
+    color: #087c55;
+}
+
+.answer.correct .letter {
+    background: var(--green);
+    color: white;
+}
+
+.answer.wrong {
+    border-color: var(--red);
+    background: #fff1f2;
+    color: #c13d50;
+}
+
+.answer.wrong .letter {
+    background: var(--red);
+    color: white;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+/* EXPLANATION */
+
+.explanation {
+    display: none;
+    margin-top: 22px;
+    padding: 19px;
+    border-radius: 14px;
+    animation: appear .35s ease;
+}
+
+.explanation.show {
+    display: block;
+}
+
+.explanation.good {
+    background: #edfaf5;
+    border: 1px solid #b9ead7;
+}
+
+.explanation.bad {
+    background: #fff3f3;
+    border: 1px solid #f5cbcf;
+}
+
+.explanation h3 {
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.explanation.good h3 {
+    color: #087c55;
+}
+
+.explanation.bad h3 {
+    color: #c13d50;
+}
+
+.explanation p {
+    color: #52536a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.explanation .knowledge {
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+/* BUTTON */
+
+.action {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+.action:hover {
+    background: #5048c5;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #635bdb40;
+}
+
+.action:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* START SCREEN */
+
+.start-screen, .result-screen {
+    text-align: center;
+}
+
+.big-icon {
+    font-size: 65px;
+    margin: 12px 0 20px;
+}
+
+.start-screen h2, .result-screen h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.start-screen p, .result-screen p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.rules {
+    background: #f7f7fc;
+    padding: 18px;
+    border-radius: 13px;
+    margin-top: 22px;
+    text-align: left;
+}
+
+.rules p {
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+.final-score {
+    font-size: 55px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 20px 0;
+}
+
+.result-detail {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.result-detail div {
+    padding: 15px 22px;
+    background: #f5f4fc;
+    border-radius: 13px;
+    min-width: 115px;
+}
+
+.result-detail strong {
+    display: block;
+    font-size: 24px;
+    color: var(--primary);
+}
+
+.result-detail span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+    color: #9999aa;
+    font-size: 11px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 22px 12px;
+    }
+
+    .card {
+        padding: 21px 17px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+
+    .answer {
+        padding: 13px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">➤</div>
+        <h1>THỬ THÁCH VÉC TƠ</h1>
+        <p>Khám phá kiến thức Toán học 10 qua trò chơi trắc nghiệm</p>
+    </header>
+
+    <main class="card" id="game">
+
+        <!-- START SCREEN -->
+        <section class="start-screen" id="startScreen">
+
+            <div class="big-icon">🎯</div>
+
+            <h2>Bạn đã sẵn sàng chưa?</h2>
+
+            <p>
+                Cùng kiểm tra kiến thức về véc tơ và tọa độ véc tơ
+                qua những câu hỏi thú vị nhé!
+            </p>
+
+            <div class="rules">
+                <p>📝 10 câu hỏi trắc nghiệm</p>
+                <p>⭐ Mỗi câu đúng được 10 điểm</p>
+                <p>💡 Có giải thích sau mỗi câu trả lời</p>
+                <p>🏆 Hoàn thành để nhận kết quả của bạn</p>
+            </div>
+
+            <button class="action" onclick="startGame()">
+                BẮT ĐẦU CHƠI 🚀
+            </button>
+
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" style="display:none">
+
+            <div class="info-row">
+                <span class="tag">📚 TOÁN HỌC LỚP 10</span>
+                <span class="score" id="score">⭐ Điểm: 0</span>
+            </div>
+
+            <div class="progress-info">
+                <span id="progressText">Câu 1 / 10</span>
+                <span id="progressPercent">10%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="question-number" id="questionNumber">
+                CÂU HỎI 01
+            </div>
+
+            <h2 class="question" id="question"></h2>
+
+            <div class="answers" id="answers"></div>
+
+            <div class="explanation" id="explanation">
+                <h3 id="feedbackTitle"></h3>
+                <p id="feedbackText"></p>
+                <p class="knowledge" id="knowledge"></p>
+            </div>
+
+            <button class="action" id="nextBtn" onclick="nextQuestion()" disabled>
+                CÂU TIẾP THEO →
+            </button>
+
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section class="result-screen" id="resultScreen" style="display:none">
+
+            <div class="big-icon" id="resultIcon">🏆</div>
+
+            <h2 id="resultTitle">Hoàn thành thử thách!</h2>
+
+            <p id="resultMessage"></p>
+
+            <div class="final-score" id="finalScore">0/100</div>
+
+            <div class="result-detail">
+                <div>
+                    <strong id="correctCount">0</strong>
+                    <span>Câu đúng</span>
+                </div>
+
+                <div>
+                    <strong id="wrongCount">0</strong>
+                    <span>Câu sai</span>
+                </div>
+            </div>
+
+            <button class="action" onclick="startGame()">
+                🔄 CHƠI LẠI
+            </button>
+
+        </section>
+
+    </main>
+
+    <div class="footer">
+        TÀI LIỆU ÔN TẬP TOÁN 10 · CHỦ ĐỀ VÉC TƠ VÀ TỌA ĐỘ VÉC TƠ
+    </div>
+
+</div>
+
+<script>
+
+// ================================
+// NGÂN HÀNG CÂU HỎI
+// ================================
+
+const questions = [
+
+{
+    question: "Véc tơ là gì?",
+    answers: [
+        "Một đoạn thẳng có hướng",
+        "Một đường thẳng bất kỳ",
+        "Một đoạn thẳng không có hướng",
+        "Một điểm trong mặt phẳng"
+    ],
+    correct: 0,
+    explanation: "Véc tơ là một đoạn thẳng có hướng, được xác định bởi điểm đầu và điểm cuối.",
+    knowledge: "📌 Ghi nhớ: Véc tơ có điểm đầu, điểm cuối, phương và chiều."
+},
+
+{
+    question: "Một véc tơ được xác định bởi những yếu tố nào?",
+    answers: [
+        "Chỉ cần độ dài",
+        "Điểm đầu, điểm cuối, phương và chiều",
+        "Chỉ cần điểm đầu và phương",
+        "Chỉ cần điểm cuối và độ dài"
+    ],
+    correct: 1,
+    explanation: "Một véc tơ được xác định bởi điểm đầu, điểm cuối, phương và chiều. Độ dài là khoảng cách giữa hai đầu mút.",
+    knowledge: "📌 Ghi nhớ: Véc tơ là đoạn thẳng có hướng."
+},
+
+{
+    question: "Hai véc tơ bằng nhau khi nào?",
+    answers: [
+        "Có cùng điểm đầu",
+        "Có cùng điểm cuối",
+        "Cùng hướng và cùng độ dài",
+        "Có cùng phương nhưng ngược chiều"
+    ],
+    correct: 2,
+    explanation: "Hai véc tơ bằng nhau khi chúng có cùng hướng và cùng độ dài. Chúng không nhất thiết phải có cùng điểm đầu hoặc điểm cuối.",
+    knowledge: "📌 Ghi nhớ: Cùng hướng + cùng độ dài = hai véc tơ bằng nhau."
+},
+
+{
+    question: "Cho ba điểm A, B, C. Theo quy tắc ba điểm, tổng véc tơ AB và véc tơ BC bằng véc tơ nào?",
+    answers: [
+        "Véc tơ BA",
+        "Véc tơ AC",
+        "Véc tơ CB",
+        "Véc tơ CA"
+    ],
+    correct: 1,
+    explanation: "Theo quy tắc ba điểm, đi từ A đến B rồi từ B đến C tương đương đi trực tiếp từ A đến C.",
+    knowledge: "📌 Công thức: AB + BC = AC."
+},
+
+{
+    question: "Cho véc tơ a = (2; 3) và véc tơ b = (4; 1). Tính a + b.",
+    answers: [
+        "(6; 4)",
+        "(2; 2)",
+        "(8; 3)",
+        "(6; 5)"
+    ],
+    correct: 3,
+    explanation: "Ta cộng các tọa độ tương ứng: (2 + 4; 3 + 1) = (6; 4).",
+    knowledge: "📌 Công thức: (a₁; a₂) + (b₁; b₂) = (a₁ + b₁; a₂ + b₂)."
+},
+
+{
+    question: "Cho véc tơ a = (5; 4) và véc tơ b = (2; 1). Tính a - b.",
+    answers: [
+        "(7; 5)",
+        "(3; 3)",
+        "(3; 5)",
+        "(10; 4)"
+    ],
+    correct: 1,
+    explanation: "Ta trừ từng tọa độ tương ứng: (5 - 2; 4 - 1) = (3; 3).",
+    knowledge: "📌 Công thức: (a₁; a₂) - (b₁; b₂) = (a₁ - b₁; a₂ - b₂)."
+},
+
+{
+    question: "Cho A(1; 2), B(4; 6). Tọa độ véc tơ AB là bao nhiêu?",
+    answers: [
+        "(5; 8)",
+        "(3; 4)",
+        "(4; 6)",
+        "(2; 4)"
+    ],
+    correct: 1,
+    explanation: "Lấy tọa độ điểm cuối B trừ tọa độ điểm đầu A: AB = (4 - 1; 6 - 2) = (3; 4).",
+    knowledge: "📌 Công thức: AB = (xB - xA; yB - yA)."
+},
+
+{
+    question: "Độ dài của véc tơ u = (3; 4) bằng bao nhiêu?",
+    answers: [
+        "7",
+        "4",
+        "5",
+        "12"
+    ],
+    correct: 2,
+    explanation: "Áp dụng công thức độ dài: |u| = √(3² + 4²) = √(9 + 16) = √25 = 5.",
+    knowledge: "📌 Công thức: |u| = √(a² + b²)."
+},
+
+{
+    question: "Cho véc tơ a = (2; 3). Tính 2a.",
+    answers: [
+        "(4; 6)",
+        "(2; 6)",
+        "(4; 3)",
+        "(6; 5)"
+    ],
+    correct: 0,
+    explanation: "Nhân từng tọa độ với 2: 2a = (2 × 2; 2 × 3) = (4; 6).",
+    knowledge: "📌 Công thức: k(a₁; a₂) = (ka₁; ka₂)."
+},
+
+{
+    question: "Trong thực tế, véc tơ có thể được sử dụng để biểu diễn điều gì?",
+    answers: [
+        "Hướng và độ dời của một chiếc thuyền",
+        "Chỉ màu sắc của vật thể",
+        "Chỉ nhiệt độ của môi trường",
+        "Tên của một địa điểm"
+    ],
+    correct: 0,
+    explanation: "Véc tơ có thể biểu diễn các đại lượng có hướng như chuyển động, vận tốc, lực và độ dời.",
+    knowledge: "📌 Ứng dụng: Véc tơ được sử dụng trong vật lý, bản đồ, định vị và kỹ thuật."
+}
+
+];
+
+// ================================
+// BIẾN TRÒ CHƠI
+// ================================
+
+let currentQuestion = 0;
+let score = 0;
+let correctAnswers = 0;
+let wrongAnswers = 0;
+let answered = false;
+
+// ================================
+// BẮT ĐẦU TRÒ CHƠI
+// ================================
+
+function startGame() {
+
+    currentQuestion = 0;
+    score = 0;
+    correctAnswers = 0;
+    wrongAnswers = 0;
+
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("resultScreen").style.display = "none";
+    document.getElementById("quizScreen").style.display = "block";
+
+    showQuestion();
+}
+
+// ================================
+// HIỂN THỊ CÂU HỎI
+// ================================
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    const letters = ["A", "B", "C", "D"];
+
+    document.getElementById("questionNumber").textContent =
+        "CÂU HỎI " + String(currentQuestion + 1).padStart(2, "0");
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("progressText").textContent =
+        `Câu ${currentQuestion + 1} / ${questions.length}`;
+
+    const percent = ((currentQuestion + 1) / questions.length) * 100;
+
+    document.getElementById("progressPercent").textContent =
+        Math.round(percent) + "%";
+
+    document.getElementById("progressFill").style.width = percent + "%";
+
+    document.getElementById("score").textContent = "⭐ Điểm: " + score;
+
+    const answerBox = document.getElementById("answers");
+
+    answerBox.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = letters[index];
+
+        const content = document.createElement("span");
+        content.textContent = answer;
+
+        button.appendChild(letter);
+        button.appendChild(content);
+
+        button.onclick = () => selectAnswer(index);
+
+        answerBox.appendChild(button);
+
+    });
+
+    const explanation = document.getElementById("explanation");
+
+    explanation.className = "explanation";
+
+    document.getElementById("nextBtn").disabled = true;
+
+    document.getElementById("nextBtn").textContent =
+        currentQuestion === questions.length - 1
+        ? "XEM KẾT QUẢ 🏆"
+        : "CÂU TIẾP THEO →";
+
+}
+
+// ================================
+// KIỂM TRA ĐÁP ÁN
+// ================================
+
+function selectAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+
+    const buttons = document.querySelectorAll(".answer");
+
+    const explanation = document.getElementById("explanation");
+
+    buttons.forEach((button, index) => {
+
+        button.disabled = true;
+
+        if (index === q.correct) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.correct) {
+            button.classList.add("wrong");
+        }
+
+    });
+
+    if (selected === q.correct) {
+
+        score += 10;
+        correctAnswers++;
+
+        explanation.className = "explanation show good";
+
+        document.getElementById("feedbackTitle").textContent =
+            "🎉 Chính xác! Bạn thật giỏi!";
+
+    } else {
+
+        wrongAnswers++;
+
+        explanation.className = "explanation show bad";
+
+        document.getElementById("feedbackTitle").textContent =
+            "💡 Chưa chính xác! Đừng lo nhé.";
+
+    }
+
+    document.getElementById("feedbackText").textContent =
+        q.explanation;
+
+    document.getElementById("knowledge").textContent =
+        q.knowledge;
+
+    document.getElementById("score").textContent =
+        "⭐ Điểm: " + score;
+
+    document.getElementById("nextBtn").disabled = false;
+
+}
+
+// ================================
+// CHUYỂN CÂU HỎI
+// ================================
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+// ================================
+// MÀN HÌNH KẾT QUẢ
+// ================================
+
+function showResult() {
+
+    document.getElementById("quizScreen").style.display = "none";
+
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        score + "/100";
+
+    document.getElementById("correctCount").textContent =
+        correctAnswers;
+
+    document.getElementById("wrongCount").textContent =
+        wrongAnswers;
+
+    let title = "";
+    let message = "";
+    let icon = "";
+
+    if (score === 100) {
+
+        title = "XUẤT SẮC! 🏆";
+        message = "Tuyệt vời! Bạn đã nắm rất vững kiến thức về véc tơ.";
+        icon = "🥇";
+
+    } else if (score >= 80) {
+
+        title = "RẤT TỐT! 🌟";
+        message = "Bạn đã hiểu bài khá tốt. Hãy tiếp tục phát huy nhé!";
+        icon = "🎉";
+
+    } else if (score >= 50) {
+
+        title = "CỐ GẮNG HƠN NHÉ! 💪";
+        message = "Bạn đã có những kiến thức cơ bản. Hãy ôn lại các câu trả lời nhé!";
+        icon = "👏";
+
+    } else {
+
+        title = "ĐỪNG NẢN CHÍ! ❤️";
+        message = "Hãy đọc lại phần giải thích và thử sức thêm một lần nữa!";
+        icon = "📚";
+
+    }
+
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultMessage").textContent = message;
+    document.getElementById("resultIcon").textContent = icon;
+
+}
+
+</script>
+
+</body>
+</html>
